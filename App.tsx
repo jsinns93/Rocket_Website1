@@ -15,7 +15,7 @@ const BrandLogo = ({ className = "h-20", theme = 'light' }: { className?: string
     <img 
       src={logo} 
       alt="Rocket Motor Company" 
-      className="h-20 w-auto mix-blend-multiply" 
+      className="h-20 w-auto mix-blend-screen brightness-125 contrast-110" 
     />
   </div>
 );
