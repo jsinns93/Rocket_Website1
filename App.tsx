@@ -12,7 +12,7 @@ import logo from '@assets/rocketlogo_1767388549859.jpg';
 
 const BrandLogo = ({ className = "h-10", theme = 'light' }: { className?: string, theme?: 'dark' | 'light' }) => (
   <div className="flex items-center gap-3 select-none">
-    <img src={logo} alt="Rocket Motor Company" className={className} />
+    <img src={logo} alt="Rocket Motor Company" className="h-16 w-auto" />
   </div>
 );
 
