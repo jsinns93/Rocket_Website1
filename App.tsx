@@ -10,9 +10,13 @@ import logo from './attached_assets/rocketlogo_1767388549859.jpg';
 
 // --- Sub-components ---
 
-const BrandLogo = ({ className = "h-10", theme = 'light' }: { className?: string, theme?: 'dark' | 'light' }) => (
-  <div className="flex items-center gap-3 select-none">
-    <img src={logo} alt="Rocket Motor Company" className="h-16 w-auto" />
+const BrandLogo = ({ className = "h-20", theme = 'light' }: { className?: string, theme?: 'dark' | 'light' }) => (
+  <div className="flex items-center gap-4 select-none">
+    <img 
+      src={logo} 
+      alt="Rocket Motor Company" 
+      className="h-20 w-auto mix-blend-screen brightness-125 contrast-110" 
+    />
   </div>
 );
 
