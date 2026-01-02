@@ -6,21 +6,13 @@ import Concierge from './components/Concierge';
 import ComparisonChart from './components/ComparisonChart';
 import { Search, Info, Gauge, Zap, DollarSign, Menu, X, ArrowRight, ChevronDown, Check, Fuel, Calendar, ShieldCheck, Trophy, Wrench, MapPin, Phone, Globe, Clock, Sparkles, Lock, LayoutDashboard, LogOut, Plus, Trash2, Edit, Save, Image as ImageIcon, Layers, FileText, Settings, Upload, Instagram, Facebook, Youtube, MonitorPlay, Ticket, Eye, EyeOff } from 'lucide-react';
 
+import logo from '@assets/rocketlogo_1767388549859.jpg';
+
 // --- Sub-components ---
 
 const BrandLogo = ({ className = "h-10", theme = 'light' }: { className?: string, theme?: 'dark' | 'light' }) => (
   <div className="flex items-center gap-3 select-none">
-    <svg viewBox="0 0 100 100" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M50 5L85 85L50 70L15 85L50 5Z" fill="#b4914b" />
-      <path d="M50 78L50 95" stroke="#b4914b" strokeWidth="4" strokeLinecap="round" />
-    </svg>
-    <div className={`flex flex-col items-start justify-center leading-none ${theme === 'dark' ? 'text-slate-900' : 'text-white'}`}>
-       <span className="font-display font-bold text-2xl tracking-tight uppercase">Rocket</span>
-       <div className="flex flex-col -mt-1">
-         <span className="font-display font-bold text-[10px] tracking-[0.15em] uppercase text-rocket-500">Motor</span>
-         <span className="font-display font-bold text-[10px] tracking-[0.15em] uppercase -mt-0.5 text-rocket-500">Company</span>
-       </div>
-    </div>
+    <img src={logo} alt="Rocket Motor Company" className={className} />
   </div>
 );
 
