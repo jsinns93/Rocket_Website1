@@ -2,7 +2,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { CARS, DEFAULT_CATEGORIES, DEFAULT_SITE_CONTENT, DEFAULT_EVENTS } from './constants';
 import { Car, SiteContent, HeroSlide, Event as RmcEvent } from './types';
-import Concierge from './components/Concierge';
 import ComparisonChart from './components/ComparisonChart';
 import { Search, Info, Gauge, Zap, DollarSign, Menu, X, ArrowRight, ChevronDown, Check, Fuel, Calendar, ShieldCheck, Trophy, Wrench, MapPin, Phone, Globe, Clock, Sparkles, Lock, LayoutDashboard, LogOut, Plus, Trash2, Edit, Save, Image as ImageIcon, Layers, FileText, Settings, Upload, Instagram, Facebook, Youtube, MonitorPlay, Ticket, Eye, EyeOff } from 'lucide-react';
 
@@ -1628,7 +1627,6 @@ const App: React.FC = () => {
       </footer>
 
       {selectedCar && <CarDetailModal car={selectedCar} onClose={() => setSelectedCar(null)} />}
-      <Concierge />
     </div>
   );
 };
