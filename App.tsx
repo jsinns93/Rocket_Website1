@@ -9,12 +9,12 @@ import logo from './attached_assets/nano-banana-edit-1767454427488_(1)_176745455
 
 // --- Sub-components ---
 
-const BrandLogo = ({ className = "h-24", theme = 'light' }: { className?: string, theme?: 'dark' | 'light' }) => (
+const BrandLogo = ({ className = "h-32", theme = 'light' }: { className?: string, theme?: 'dark' | 'light' }) => (
   <div className="flex items-center gap-4 select-none">
     <img 
       src={logo} 
       alt="Rocket Motor Company" 
-      className="h-24 w-auto brightness-110 contrast-110 mix-blend-screen" 
+      className="h-32 w-auto brightness-110 contrast-110 mix-blend-screen scale-110" 
     />
   </div>
 );
