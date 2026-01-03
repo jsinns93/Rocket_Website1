@@ -14,7 +14,7 @@ const BrandLogo = ({ className = "h-32", theme = 'light' }: { className?: string
     <img 
       src={logo} 
       alt="Rocket Motor Company" 
-      className="h-32 w-auto brightness-110 contrast-110 mix-blend-screen scale-110" 
+      className={`${className} w-auto brightness-110 contrast-110 mix-blend-screen scale-110`} 
     />
   </div>
 );
@@ -1563,7 +1563,7 @@ const App: React.FC = () => {
            {/* Branding Column */}
            <div className="text-center md:text-left">
              <div className="flex items-center gap-2 mb-4 justify-center md:justify-start">
-               <BrandLogo theme="light" />
+               <BrandLogo className="h-40" theme="light" />
              </div>
              <p className="text-slate-500 max-w-xs leading-relaxed mx-auto md:mx-0">Preserving the spirit of driving, one classic at a time.</p>
            </div>
