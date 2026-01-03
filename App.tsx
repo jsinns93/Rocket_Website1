@@ -46,12 +46,13 @@ const Navbar = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
           
           <div className="hidden md:flex space-x-8 items-center">
             <button onClick={() => onNavigate('home')} className="text-slate-300 hover:text-rocket-500 transition-colors text-sm font-bold uppercase tracking-wider">Home</button>
-            <button onClick={() => onNavigate('showroom')} className="text-slate-300 hover:text-rocket-500 transition-colors text-sm font-bold uppercase tracking-wider">The Collection</button>
             <button onClick={() => onNavigate('services')} className="text-slate-300 hover:text-rocket-500 transition-colors text-sm font-bold uppercase tracking-wider">Services</button>
             <button onClick={() => onNavigate('events')} className="text-slate-300 hover:text-rocket-500 transition-colors text-sm font-bold uppercase tracking-wider">Events</button>
-            <button onClick={() => onNavigate('compare')} className="text-slate-300 hover:text-rocket-500 transition-colors text-sm font-bold uppercase tracking-wider">Compare</button>
-            <button className="bg-rocket-500 text-slate-950 px-6 py-2 rounded-none font-bold text-sm uppercase tracking-wider hover:bg-white transition-colors transform skew-x-[-10deg]">
-              <span className="transform skew-x-[10deg] inline-block">Inquire</span>
+            <button 
+              onClick={() => onNavigate('showroom')}
+              className="bg-rocket-500 text-slate-950 px-8 py-3 rounded-none font-bold text-sm uppercase tracking-wider hover:bg-white transition-colors transform skew-x-[-10deg]"
+            >
+              <span className="transform skew-x-[10deg] inline-block">The Collection</span>
             </button>
           </div>
 
@@ -69,8 +70,7 @@ const Navbar = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
              <button onClick={() => { onNavigate('home'); setMobileMenuOpen(false); }} className="block w-full text-left py-3 text-base font-bold text-slate-300 border-b border-slate-800 font-display uppercase">Home</button>
              <button onClick={() => { onNavigate('showroom'); setMobileMenuOpen(false); }} className="block w-full text-left py-3 text-base font-bold text-slate-300 border-b border-slate-800 font-display uppercase">The Collection</button>
              <button onClick={() => { onNavigate('services'); setMobileMenuOpen(false); }} className="block w-full text-left py-3 text-base font-bold text-slate-300 border-b border-slate-800 font-display uppercase">Services</button>
-             <button onClick={() => { onNavigate('events'); setMobileMenuOpen(false); }} className="block w-full text-left py-3 text-base font-bold text-slate-300 border-b border-slate-800 font-display uppercase">Events</button>
-             <button onClick={() => { onNavigate('compare'); setMobileMenuOpen(false); }} className="block w-full text-left py-3 text-base font-bold text-slate-300 font-display uppercase">Compare</button>
+             <button onClick={() => { onNavigate('events'); setMobileMenuOpen(false); }} className="block w-full text-left py-3 text-base font-bold text-slate-300 font-display uppercase">Events</button>
           </div>
         </div>
       )}
