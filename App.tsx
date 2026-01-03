@@ -5,7 +5,7 @@ import { Car, SiteContent, HeroSlide, Event as RmcEvent } from './types';
 import ComparisonChart from './components/ComparisonChart';
 import { Search, Info, Gauge, Zap, DollarSign, Menu, X, ArrowRight, ChevronDown, Check, Fuel, Calendar, ShieldCheck, Trophy, Wrench, MapPin, Phone, Globe, Clock, Sparkles, Lock, LayoutDashboard, LogOut, Plus, Trash2, Edit, Save, Image as ImageIcon, Layers, FileText, Settings, Upload, Instagram, Facebook, Youtube, MonitorPlay, Ticket, Eye, EyeOff } from 'lucide-react';
 
-import logo from './attached_assets/nano-banana-edit-1767389551148_1767390330578.png';
+import logo from './attached_assets/rocketlogo_1767453078337.png';
 
 // --- Sub-components ---
 
@@ -14,7 +14,7 @@ const BrandLogo = ({ className = "h-24", theme = 'light' }: { className?: string
     <img 
       src={logo} 
       alt="Rocket Motor Company" 
-      className="h-24 w-auto mix-blend-screen brightness-110 contrast-125" 
+      className="h-24 w-auto brightness-110 contrast-110" 
     />
   </div>
 );
