@@ -5,7 +5,7 @@ import { Car, SiteContent, HeroSlide, Event as RmcEvent } from './types';
 import ComparisonChart from './components/ComparisonChart';
 import { Search, Info, Gauge, Zap, DollarSign, Menu, X, ArrowRight, ChevronDown, Check, Fuel, Calendar, ShieldCheck, Trophy, Wrench, MapPin, Phone, Globe, Clock, Sparkles, Lock, LayoutDashboard, LogOut, Plus, Trash2, Edit, Save, Image as ImageIcon, Layers, FileText, Settings, Upload, Instagram, Facebook, Youtube, MonitorPlay, Ticket, Eye, EyeOff } from 'lucide-react';
 
-import logo from './attached_assets/rocketlogo_1767454068314.png';
+import logo from './attached_assets/nano-banana-edit-1767454427488_(1)_1767454550722.png';
 
 // --- Sub-components ---
 
@@ -14,7 +14,7 @@ const BrandLogo = ({ className = "h-24", theme = 'light' }: { className?: string
     <img 
       src={logo} 
       alt="Rocket Motor Company" 
-      className="h-24 w-auto brightness-200 contrast-125 mix-blend-screen" 
+      className="h-24 w-auto brightness-110 contrast-110 mix-blend-screen" 
     />
   </div>
 );
@@ -1546,7 +1546,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white font-sans">
+    <div className="min-h-screen bg-black text-white font-sans">
       <Navbar onNavigate={handleNavigate} />
       <main>
         {currentPage === 'home' && renderHome()}
@@ -1625,7 +1625,7 @@ const App: React.FC = () => {
           </button>
         </div>
       </footer>
-
+      
       {selectedCar && <CarDetailModal car={selectedCar} onClose={() => setSelectedCar(null)} />}
     </div>
   );
