@@ -39,9 +39,9 @@ const Navbar = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
   return (
     <nav className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+        <div className="flex justify-between items-center h-24">
           <div className="flex items-center cursor-pointer" onClick={() => onNavigate('home')}>
-            <BrandLogo className="h-12 w-12" theme="light" />
+            <BrandLogo className="h-16" theme="light" />
           </div>
           
           <div className="hidden md:flex space-x-8 items-center">
