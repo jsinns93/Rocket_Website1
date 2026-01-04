@@ -21,7 +21,13 @@ async function startServer() {
   registerRoutes(app);
 
   const vite = await createViteServer({
-    server: { middlewareMode: true },
+    server: { 
+      middlewareMode: true,
+      hmr: {
+        clientPort: 443
+      },
+      allowedHosts: true
+    },
     appType: "spa",
   });
 
