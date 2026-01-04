@@ -748,6 +748,12 @@ const AdminDashboard = ({
           <MonitorPlay className="w-4 h-4" /> Carousel
         </button>
         <button 
+          onClick={() => setActiveTab('services')}
+          className={`w-full text-left px-4 py-3 rounded-md flex items-center gap-3 font-bold uppercase text-xs tracking-wider transition-all ${activeTab === 'services' ? 'bg-rocket-500 text-slate-950' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+        >
+          <Sparkles className="w-4 h-4" /> Services
+        </button>
+        <button 
           onClick={() => { setActiveTab('events'); setEditingEvent(null); setEventFormData(initialEventState); }}
           className={`w-full text-left px-4 py-3 rounded-md flex items-center gap-3 font-bold uppercase text-xs tracking-wider transition-all ${activeTab === 'events' ? 'bg-rocket-500 text-slate-950' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
         >
