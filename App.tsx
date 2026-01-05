@@ -220,9 +220,6 @@ const EventCard: React.FC<{ event: RmcEvent }> = ({ event }) => (
       </div>
       <h3 className="text-xl font-display font-bold text-white uppercase mb-3 leading-tight group-hover:text-rocket-500 transition-colors">{event.title}</h3>
       <p className="text-slate-500 text-sm font-light leading-relaxed mb-6 line-clamp-2">{event.description}</p>
-      <button className="flex items-center gap-2 text-white text-xs font-bold uppercase tracking-widest group/btn">
-        Register Interest <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
-      </button>
     </div>
   </div>
 );
@@ -1419,9 +1416,6 @@ const App: React.FC = () => {
                  <Ticket className="w-12 h-12 text-slate-950 mb-6 mx-auto" />
                  <h3 className="text-2xl font-display font-bold text-slate-950 uppercase mb-4">Join The Circle</h3>
                  <p className="text-slate-900 text-sm font-medium mb-8">Get priority access to track days and private garage tours.</p>
-                 <button className="bg-slate-950 text-white px-8 py-3 font-bold uppercase tracking-widest text-xs hover:bg-slate-800 transition-colors">
-                   Sign Up
-                 </button>
                </div>
              </div>
           </div>
