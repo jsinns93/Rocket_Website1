@@ -87,6 +87,8 @@ export function setupAuth(app: Express) {
     }
   });
 
+  /* 
+  Registration route removed per user request
   app.post("/api/admin/register", requireAuth, async (req, res, next) => {
     try {
       const result = insertAdminUserSchema.safeParse(req.body);
@@ -113,6 +115,7 @@ export function setupAuth(app: Express) {
       next(err);
     }
   });
+  */
 
   app.post("/api/admin/login", (req, res, next) => {
     passport.authenticate("local", (err: any, user: AdminUser | false) => {
