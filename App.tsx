@@ -1485,12 +1485,12 @@ const App: React.FC = () => {
   const renderServices = () => {
     const servicesDetail = siteContent.services_detail || {
       detailing: {
-        description: "Experience the pinnacle of automotive care with our premium detailing services. From paint correction to ceramic coatings, we ensure your investment maintains its showroom brilliance.",
-        instagram: "https://www.instagram.com/rocketmotorstudio/"
+        description: "",
+        instagram: ""
       },
       maintenance: {
-        description: "We stand behind every vehicle we sell. Enjoy one full year of complimentary scheduled maintenance and service for all buyers and exclusive club members.",
-        phone: "+1 (234) 567-890"
+        description: "",
+        phone: ""
       }
     };
 
@@ -1509,10 +1509,10 @@ const App: React.FC = () => {
             </div>
             <h4 className="text-2xl font-display font-bold text-white mb-4 uppercase tracking-wider">Rocket Detailing Studio</h4>
             <p className="text-slate-400 mb-8 font-light leading-relaxed max-w-sm">
-              {servicesDetail.detailing.description}
+              {servicesDetail.detailing?.description || "Experience the pinnacle of automotive care with our premium detailing services. From paint correction to ceramic coatings, we ensure your investment maintains its showroom brilliance."}
             </p>
             <a 
-              href={servicesDetail.detailing.instagram} 
+              href={servicesDetail.detailing?.instagram || "https://www.instagram.com/rocketmotorstudio/"} 
               target="_blank" 
               rel="noopener noreferrer"
               className="mt-auto px-8 py-3 bg-rocket-500 text-slate-950 font-bold uppercase tracking-widest text-sm hover:bg-white transition-all flex items-center gap-2"
@@ -1528,12 +1528,12 @@ const App: React.FC = () => {
             </div>
             <h4 className="text-2xl font-display font-bold text-white mb-4 uppercase tracking-wider">Exclusive Maintenance</h4>
             <p className="text-slate-400 mb-8 font-light leading-relaxed max-w-sm">
-              {servicesDetail.maintenance.description}
+              {servicesDetail.maintenance?.description || "We stand behind every vehicle we sell. Enjoy one full year of complimentary scheduled maintenance and service for all buyers and exclusive club members."}
             </p>
             <div className="mt-auto pt-4 border-t border-slate-800 w-full">
               <p className="text-rocket-500 font-bold uppercase text-xs tracking-widest mb-2">Member Support</p>
               <div className="flex flex-col gap-1">
-                <a href={`tel:${servicesDetail.maintenance.phone}`} className="text-white hover:text-rocket-500 transition-colors font-display font-bold text-lg">{servicesDetail.maintenance.phone}</a>
+                <a href={`tel:${servicesDetail.maintenance?.phone || "0813-1110-9913"}`} className="text-white hover:text-rocket-500 transition-colors font-display font-bold text-lg">{servicesDetail.maintenance?.phone || "0813-1110-9913"}</a>
               </div>
             </div>
           </div>

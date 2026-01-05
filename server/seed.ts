@@ -41,6 +41,16 @@ const DEFAULT_SITE_CONTENT = {
     title: "Service & Care",
     description: "Maintaining the legacy of your machine. We offer specialized care for vintage and performance vehicles."
   },
+  services_detail: {
+    detailing: {
+      description: "Experience the pinnacle of automotive care with our premium detailing services. From paint correction to ceramic coatings, we ensure your investment maintains its showroom brilliance.",
+      instagram: "https://www.instagram.com/rocketmotorstudio/"
+    },
+    maintenance: {
+      description: "We stand behind every vehicle we sell. Enjoy one full year of complimentary scheduled maintenance and service for all buyers and exclusive club members.",
+      phone: "0813-1110-9913"
+    }
+  },
   contact: {
     address: "Jalan RS Fatmawati. 1, Jl. Banjarsari IV No.1, Cilandak Bar., Jakarta Selatan 12430",
     phone1: "0857-3300-0561",
@@ -193,9 +203,29 @@ const CARS_DATA = [
 async function seed() {
   console.log("Seeding database...");
 
+  // Update site content for services_detail regardless of whether cars exist
+  const servicesDetail = {
+    detailing: {
+      description: "Experience the pinnacle of automotive care with our premium detailing services. From paint correction to ceramic coatings, we ensure your investment maintains its showroom brilliance.",
+      instagram: "https://www.instagram.com/rocketmotorstudio/"
+    },
+    maintenance: {
+      description: "We stand behind every vehicle we sell. Enjoy one full year of complimentary scheduled maintenance and service for all buyers and exclusive club members.",
+      phone: "0813-1110-9913"
+    }
+  };
+  
+  await db.insert(siteContent)
+    .values({ key: 'services_detail', value: servicesDetail })
+    .onConflictDoUpdate({
+      target: siteContent.key,
+      set: { value: servicesDetail }
+    });
+  console.log("Services detail updated in site content");
+
   const existingCars = await db.select().from(cars);
   if (existingCars.length > 0) {
-    console.log("Database already seeded, skipping...");
+    console.log("Core database already seeded, skipping remainder...");
     return;
   }
 
