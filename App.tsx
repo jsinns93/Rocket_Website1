@@ -1485,12 +1485,12 @@ const App: React.FC = () => {
   const renderServices = () => {
     const servicesDetail = siteContent.services_detail || {
       detailing: {
-        description: "",
-        instagram: ""
+        description: "Experience the pinnacle of automotive care with our premium detailing services. From paint correction to ceramic coatings, we ensure your investment maintains its showroom brilliance.",
+        instagram: "https://www.instagram.com/rocketmotorstudio/"
       },
       maintenance: {
-        description: "",
-        phone: ""
+        description: "We stand behind every vehicle we sell. Enjoy one full year of complimentary scheduled maintenance and service for all buyers and exclusive club members.",
+        phone: "0813-1110-9913"
       }
     };
 
@@ -1508,7 +1508,7 @@ const App: React.FC = () => {
               <Sparkles className="w-10 h-10 text-rocket-500 group-hover:text-slate-950 transition-colors duration-500" />
             </div>
             <h4 className="text-2xl font-display font-bold text-white mb-4 uppercase tracking-wider">Rocket Detailing Studio</h4>
-            <p className="text-slate-400 mb-8 font-light leading-relaxed max-w-sm">
+            <p className="text-slate-400 mb-8 font-light leading-relaxed max-sm">
               {servicesDetail.detailing?.description || "Experience the pinnacle of automotive care with our premium detailing services. From paint correction to ceramic coatings, we ensure your investment maintains its showroom brilliance."}
             </p>
             <a 
@@ -1527,7 +1527,7 @@ const App: React.FC = () => {
               <ShieldCheck className="w-10 h-10 text-rocket-500 group-hover:text-slate-950 transition-colors duration-500" />
             </div>
             <h4 className="text-2xl font-display font-bold text-white mb-4 uppercase tracking-wider">Exclusive Maintenance</h4>
-            <p className="text-slate-400 mb-8 font-light leading-relaxed max-w-sm">
+            <p className="text-slate-400 mb-8 font-light leading-relaxed max-sm">
               {servicesDetail.maintenance?.description || "We stand behind every vehicle we sell. Enjoy one full year of complimentary scheduled maintenance and service for all buyers and exclusive club members."}
             </p>
             <div className="mt-auto pt-4 border-t border-slate-800 w-full">
