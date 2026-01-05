@@ -1293,6 +1293,7 @@ const App: React.FC = () => {
           slides: slidesData
         },
         services: contentData.services || DEFAULT_SITE_CONTENT.services,
+        services_detail: contentData.services_detail || DEFAULT_SITE_CONTENT.services_detail,
         contact: contentData.contact || DEFAULT_SITE_CONTENT.contact
       };
       setSiteContent(mergedContent);

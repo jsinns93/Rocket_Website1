@@ -1,0 +1,209 @@
+# Rocket Website - Services CMS Fix Guide
+
+## Problem
+The Services page shows hardcoded content instead of reading from the CMS, even though the CMS has a "Service Cards" section that saves data correctly.
+
+## Root Cause
+The `services_detail` data is saved to the database but never loaded back into the app because:
+1. The TypeScript type doesn't include it
+2. The default content doesn't include it
+3. The data fetch function doesn't include it
+
+---
+
+## Fix #1: types.ts
+
+**Find this code (around line 50-65):**
+```typescript
+export interface SiteContent {
+  hero: {
+    title: string;
+    subtitle: string;
+    estYear: string;
+    slides?: HeroSlide[];
+  };
+  services: {
+    title: string;
+    description: string;
+  };
+  contact: {
+    address: string;
+    phone1: string;
+    phone2: string;
+    email: string;
+    openingHoursWeek: string;
+    openingHoursSat: string;
+  };
+}
+```
+
+**Replace with:**
+```typescript
+export interface SiteContent {
+  hero: {
+    title: string;
+    subtitle: string;
+    estYear: string;
+    slides?: HeroSlide[];
+  };
+  services: {
+    title: string;
+    description: string;
+  };
+  services_detail?: {
+    detailing?: {
+      description?: string;
+      instagram?: string;
+    };
+    maintenance?: {
+      description?: string;
+      phone?: string;
+    };
+  };
+  contact: {
+    address: string;
+    phone1: string;
+    phone2: string;
+    email: string;
+    openingHoursWeek: string;
+    openingHoursSat: string;
+  };
+}
+```
+
+---
+
+## Fix #2: constants.ts
+
+**Find this code (around line 25-45):**
+```typescript
+export const DEFAULT_SITE_CONTENT: SiteContent = {
+  hero: {
+    title: "Driven by Passion.",
+    subtitle: "Rocket Motor Company curates the finest selection of vintage 4x4s, American muscle, air-cooled classics, and high-performance sport bikes. We don't just sell machines; we preserve history.",
+    estYear: "Est. 2021",
+    slides: []
+  },
+  services: {
+    title: "Service & Care",
+    description: "Maintaining the legacy of your machine. We offer specialized care for vintage and performance vehicles."
+  },
+  contact: {
+    address: "Jalan RS Fatmawati. 1, Jl. Banjarsari IV No.1, Cilandak Bar., Jakarta Selatan 12430",
+    phone1: "0857-3300-0561",
+    phone2: "0813-1110-9913",
+    email: "info@rocketmotorcompany.com",
+    openingHoursWeek: "Open 10.00-17.00 Monday-Friday",
+    openingHoursSat: "10.00-16.00 Saturday (By Appointment)"
+  }
+};
+```
+
+**Replace with:**
+```typescript
+export const DEFAULT_SITE_CONTENT: SiteContent = {
+  hero: {
+    title: "Driven by Passion.",
+    subtitle: "Rocket Motor Company curates the finest selection of vintage 4x4s, American muscle, air-cooled classics, and high-performance sport bikes. We don't just sell machines; we preserve history.",
+    estYear: "Est. 2021",
+    slides: []
+  },
+  services: {
+    title: "Service & Care",
+    description: "Maintaining the legacy of your machine. We offer specialized care for vintage and performance vehicles."
+  },
+  services_detail: {
+    detailing: {
+      description: "Experience the pinnacle of automotive care with our premium detailing services. From paint correction to ceramic coatings, we ensure your investment maintains its showroom brilliance.",
+      instagram: "https://www.instagram.com/rocketmotorstudio/"
+    },
+    maintenance: {
+      description: "We stand behind every vehicle we sell. Enjoy one full year of complimentary scheduled maintenance and service for all buyers and exclusive club members.",
+      phone: "0813-1110-9913"
+    }
+  },
+  contact: {
+    address: "Jalan RS Fatmawati. 1, Jl. Banjarsari IV No.1, Cilandak Bar., Jakarta Selatan 12430",
+    phone1: "0857-3300-0561",
+    phone2: "0813-1110-9913",
+    email: "info@rocketmotorcompany.com",
+    openingHoursWeek: "Open 10.00-17.00 Monday-Friday",
+    openingHoursSat: "10.00-16.00 Saturday (By Appointment)"
+  }
+};
+```
+
+---
+
+## Fix #3: App.tsx
+
+**Find this code in the `fetchData` function (around line 540-555):**
+```typescript
+const mergedContent: SiteContent = {
+  hero: {
+    ...DEFAULT_SITE_CONTENT.hero,
+    ...(contentData.hero || {}),
+    slides: slidesData
+  },
+  services: contentData.services || DEFAULT_SITE_CONTENT.services,
+  contact: contentData.contact || DEFAULT_SITE_CONTENT.contact
+};
+```
+
+**Replace with:**
+```typescript
+const mergedContent: SiteContent = {
+  hero: {
+    ...DEFAULT_SITE_CONTENT.hero,
+    ...(contentData.hero || {}),
+    slides: slidesData
+  },
+  services: contentData.services || DEFAULT_SITE_CONTENT.services,
+  services_detail: contentData.services_detail || DEFAULT_SITE_CONTENT.services_detail,
+  contact: contentData.contact || DEFAULT_SITE_CONTENT.contact
+};
+```
+
+---
+
+## How to Apply These Fixes
+
+### Option A: If your colleague uses Replit
+1. Open the Replit project
+2. Navigate to each file mentioned above
+3. Find the code blocks marked "Find this code"
+4. Replace with the code blocks marked "Replace with"
+5. Save all files
+6. The app should automatically reload
+
+### Option B: If editing on GitHub directly
+1. Go to https://github.com/jsinns93/Rocket_Website1
+2. Click on each file (types.ts, constants.ts, App.tsx)
+3. Click the pencil icon (Edit) 
+4. Make the changes
+5. Click "Commit changes"
+
+---
+
+## Testing the Fix
+
+After making all 3 changes:
+
+1. Go to the CMS (Staff Access)
+2. Navigate to **Site Content** > **Services Cards**
+3. Enter some test content for both cards
+4. Click **Save All**
+5. Go to the public **Services** page
+6. Verify the content now shows what you entered in the CMS
+
+---
+
+## Summary
+
+| File | Change |
+|------|--------|
+| `types.ts` | Add `services_detail?` property to `SiteContent` interface |
+| `constants.ts` | Add `services_detail` object to `DEFAULT_SITE_CONTENT` |
+| `App.tsx` | Add `services_detail` to `mergedContent` in `fetchData()` |
+
+All 3 changes are required for the fix to work!

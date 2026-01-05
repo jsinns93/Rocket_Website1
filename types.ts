@@ -68,6 +68,16 @@ export interface SiteContent {
     title: string;
     description: string;
   };
+  services_detail?: {
+    detailing?: {
+      description?: string;
+      instagram?: string;
+    };
+    maintenance?: {
+      description?: string;
+      phone?: string;
+    };
+  };
   contact: {
     address: string;
     phone1: string;

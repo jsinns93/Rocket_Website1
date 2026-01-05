@@ -42,6 +42,16 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     title: "Service & Care",
     description: "Maintaining the legacy of your machine. We offer specialized care for vintage and performance vehicles."
   },
+  services_detail: {
+    detailing: {
+      description: "Experience the pinnacle of automotive care with our premium detailing services. From paint correction to ceramic coatings, we ensure your investment maintains its showroom brilliance.",
+      instagram: "https://www.instagram.com/rocketmotorstudio/"
+    },
+    maintenance: {
+      description: "We stand behind every vehicle we sell. Enjoy one full year of complimentary scheduled maintenance and service for all buyers and exclusive club members.",
+      phone: "0813-1110-9913"
+    }
+  },
   contact: {
     address: "Jalan RS Fatmawati. 1, Jl. Banjarsari IV No.1, Cilandak Bar., Jakarta Selatan 12430",
     phone1: "0857-3300-0561",
