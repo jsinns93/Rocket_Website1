@@ -601,10 +601,10 @@ const AdminDashboard = ({
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ value: { title: contentForm.hero.title, subtitle: contentForm.hero.subtitle, estYear: contentForm.hero.estYear } })
         }),
-        fetch('/api/site-content/services', {
+        fetch('/api/site-content/services_detail', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ value: contentForm.services })
+          body: JSON.stringify({ value: contentForm.services_detail })
         }),
         fetch('/api/site-content/contact', {
           method: 'PUT',
@@ -1172,6 +1172,71 @@ const AdminDashboard = ({
                    <input type="text" value={contentForm.hero.title} onChange={e => setContentForm({...contentForm, hero: {...contentForm.hero, title: e.target.value}})} className="w-full p-3 bg-slate-800 border border-slate-700 text-white mb-4" />
                    <textarea rows={3} value={contentForm.hero.subtitle} onChange={e => setContentForm({...contentForm, hero: {...contentForm.hero, subtitle: e.target.value}})} className="w-full p-3 bg-slate-800 border border-slate-700 text-white" />
                 </div>
+
+                <div className="bg-slate-900 p-8 border border-slate-800">
+                   <h3 className="text-lg font-bold text-white uppercase mb-6">Services Cards</h3>
+                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                     <div className="space-y-4">
+                       <h4 className="text-rocket-500 font-bold uppercase text-xs tracking-widest">Rocket Detailing Studio</h4>
+                       <textarea 
+                         rows={4} 
+                         placeholder="Description"
+                         value={contentForm.services_detail?.detailing?.description || ""} 
+                         onChange={e => setContentForm({
+                           ...contentForm, 
+                           services_detail: {
+                             ...contentForm.services_detail,
+                             detailing: { ...contentForm.services_detail?.detailing, description: e.target.value }
+                           }
+                         })} 
+                         className="w-full p-3 bg-slate-800 border border-slate-700 text-white" 
+                       />
+                       <input 
+                         type="text" 
+                         placeholder="Instagram Link"
+                         value={contentForm.services_detail?.detailing?.instagram || ""} 
+                         onChange={e => setContentForm({
+                           ...contentForm, 
+                           services_detail: {
+                             ...contentForm.services_detail,
+                             detailing: { ...contentForm.services_detail?.detailing, instagram: e.target.value }
+                           }
+                         })} 
+                         className="w-full p-3 bg-slate-800 border border-slate-700 text-white" 
+                       />
+                     </div>
+                     <div className="space-y-4">
+                       <h4 className="text-rocket-500 font-bold uppercase text-xs tracking-widest">Exclusive Maintenance</h4>
+                       <textarea 
+                         rows={4} 
+                         placeholder="Description"
+                         value={contentForm.services_detail?.maintenance?.description || ""} 
+                         onChange={e => setContentForm({
+                           ...contentForm, 
+                           services_detail: {
+                             ...contentForm.services_detail,
+                             maintenance: { ...contentForm.services_detail?.maintenance, description: e.target.value }
+                           }
+                         })} 
+                         className="w-full p-3 bg-slate-800 border border-slate-700 text-white" 
+                       />
+                       <input 
+                         type="text" 
+                         placeholder="Phone Number"
+                         value={contentForm.services_detail?.maintenance?.phone || ""} 
+                         onChange={e => setContentForm({
+                           ...contentForm, 
+                           services_detail: {
+                             ...contentForm.services_detail,
+                             maintenance: { ...contentForm.services_detail?.maintenance, phone: e.target.value }
+                           }
+                         })} 
+                         className="w-full p-3 bg-slate-800 border border-slate-700 text-white" 
+                       />
+                     </div>
+                   </div>
+                </div>
+
                 <div className="bg-slate-900 p-8 border border-slate-800">
                    <h3 className="text-lg font-bold text-white uppercase mb-6">Contact</h3>
                    <input type="text" value={contentForm.contact.address} onChange={e => setContentForm({...contentForm, contact: {...contentForm.contact, address: e.target.value}})} className="w-full p-3 bg-slate-800 border border-slate-700 text-white mb-4" />
@@ -1417,52 +1482,65 @@ const App: React.FC = () => {
     </div>
   );
 
-  const renderServices = () => (
-    <div className="py-24 bg-black max-w-7xl mx-auto min-h-screen">
-      <div className="text-center mb-20">
-        <h2 className="text-rocket-500 font-bold tracking-[0.3em] text-sm uppercase mb-4">Our Services</h2>
-        <h3 className="text-4xl md:text-5xl font-display font-bold text-white uppercase italic">Excellence in Motion</h3>
-      </div>
+  const renderServices = () => {
+    const servicesDetail = siteContent.services_detail || {
+      detailing: {
+        description: "Experience the pinnacle of automotive care with our premium detailing services. From paint correction to ceramic coatings, we ensure your investment maintains its showroom brilliance.",
+        instagram: "https://www.instagram.com/rocketmotorstudio/"
+      },
+      maintenance: {
+        description: "We stand behind every vehicle we sell. Enjoy one full year of complimentary scheduled maintenance and service for all buyers and exclusive club members.",
+        phone: "+1 (234) 567-890"
+      }
+    };
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-        {/* Rocket Detailing Studio */}
-        <div className="group bg-slate-900/50 p-10 border border-slate-800 hover:border-rocket-500 transition-all duration-500 flex flex-col items-center text-center">
-          <div className="w-20 h-20 bg-rocket-500/10 rounded-full flex items-center justify-center mb-8 group-hover:bg-rocket-500 transition-colors duration-500">
-            <Sparkles className="w-10 h-10 text-rocket-500 group-hover:text-slate-950 transition-colors duration-500" />
-          </div>
-          <h4 className="text-2xl font-display font-bold text-white mb-4 uppercase tracking-wider">Rocket Detailing Studio</h4>
-          <p className="text-slate-400 mb-8 font-light leading-relaxed max-w-sm">
-            Experience the pinnacle of automotive care with our premium detailing services. From paint correction to ceramic coatings, we ensure your investment maintains its showroom brilliance.
-          </p>
-          <a 
-            href="https://www.instagram.com/rocketmotorstudio/" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="mt-auto px-8 py-3 bg-rocket-500 text-slate-950 font-bold uppercase tracking-widest text-sm hover:bg-white transition-all flex items-center gap-2"
-          >
-            <Instagram className="w-4 h-4" /> Follow Our Work
-          </a>
+    return (
+      <div className="py-24 bg-black max-w-7xl mx-auto min-h-screen">
+        <div className="text-center mb-20">
+          <h2 className="text-rocket-500 font-bold tracking-[0.3em] text-sm uppercase mb-4">Our Services</h2>
+          <h3 className="text-4xl md:text-5xl font-display font-bold text-white uppercase italic">Excellence in Motion</h3>
         </div>
 
-        {/* Exclusive Ownership Program */}
-        <div className="group bg-slate-900/50 p-10 border border-slate-800 hover:border-rocket-500 transition-all duration-500 flex flex-col items-center text-center">
-          <div className="w-20 h-20 bg-rocket-500/10 rounded-full flex items-center justify-center mb-8 group-hover:bg-rocket-500 transition-colors duration-500">
-            <ShieldCheck className="w-10 h-10 text-rocket-500 group-hover:text-slate-950 transition-colors duration-500" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          {/* Rocket Detailing Studio */}
+          <div className="group bg-slate-900/50 p-10 border border-slate-800 hover:border-rocket-500 transition-all duration-500 flex flex-col items-center text-center">
+            <div className="w-20 h-20 bg-rocket-500/10 rounded-full flex items-center justify-center mb-8 group-hover:bg-rocket-500 transition-colors duration-500">
+              <Sparkles className="w-10 h-10 text-rocket-500 group-hover:text-slate-950 transition-colors duration-500" />
+            </div>
+            <h4 className="text-2xl font-display font-bold text-white mb-4 uppercase tracking-wider">Rocket Detailing Studio</h4>
+            <p className="text-slate-400 mb-8 font-light leading-relaxed max-w-sm">
+              {servicesDetail.detailing.description}
+            </p>
+            <a 
+              href={servicesDetail.detailing.instagram} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="mt-auto px-8 py-3 bg-rocket-500 text-slate-950 font-bold uppercase tracking-widest text-sm hover:bg-white transition-all flex items-center gap-2"
+            >
+              <Instagram className="w-4 h-4" /> Follow Our Work
+            </a>
           </div>
-          <h4 className="text-2xl font-display font-bold text-white mb-4 uppercase tracking-wider">Exclusive Maintenance</h4>
-          <p className="text-slate-400 mb-8 font-light leading-relaxed max-w-sm">
-            We stand behind every vehicle we sell. Enjoy one full year of complimentary scheduled maintenance and service for all buyers and exclusive club members.
-          </p>
-          <div className="mt-auto pt-4 border-t border-slate-800 w-full">
-            <p className="text-rocket-500 font-bold uppercase text-xs tracking-widest mb-2">Member Support</p>
-            <div className="flex flex-col gap-1">
-              <a href="tel:+1234567890" className="text-white hover:text-rocket-500 transition-colors font-display font-bold text-lg">+1 (234) 567-890</a>
+
+          {/* Exclusive Ownership Program */}
+          <div className="group bg-slate-900/50 p-10 border border-slate-800 hover:border-rocket-500 transition-all duration-500 flex flex-col items-center text-center">
+            <div className="w-20 h-20 bg-rocket-500/10 rounded-full flex items-center justify-center mb-8 group-hover:bg-rocket-500 transition-colors duration-500">
+              <ShieldCheck className="w-10 h-10 text-rocket-500 group-hover:text-slate-950 transition-colors duration-500" />
+            </div>
+            <h4 className="text-2xl font-display font-bold text-white mb-4 uppercase tracking-wider">Exclusive Maintenance</h4>
+            <p className="text-slate-400 mb-8 font-light leading-relaxed max-w-sm">
+              {servicesDetail.maintenance.description}
+            </p>
+            <div className="mt-auto pt-4 border-t border-slate-800 w-full">
+              <p className="text-rocket-500 font-bold uppercase text-xs tracking-widest mb-2">Member Support</p>
+              <div className="flex flex-col gap-1">
+                <a href={`tel:${servicesDetail.maintenance.phone}`} className="text-white hover:text-rocket-500 transition-colors font-display font-bold text-lg">{servicesDetail.maintenance.phone}</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   const renderEvents = () => (
     <div className="py-20 px-4 max-w-7xl mx-auto min-h-screen">
